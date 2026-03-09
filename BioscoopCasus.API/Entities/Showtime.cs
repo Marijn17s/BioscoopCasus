@@ -1,5 +1,3 @@
-using System;
-
 namespace BioscoopCasus.API.Entities;
 
 public class Showtime
@@ -15,4 +13,5 @@ public class Showtime
     // Navigation properties
     public Movie Movie { get; set; }
     public Room Room { get; set; }
+    public ICollection<ShowtimeSeat> ShowtimeSeats { get; set; } = new List<ShowtimeSeat>();
 }
