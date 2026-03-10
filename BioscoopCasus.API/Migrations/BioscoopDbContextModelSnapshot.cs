@@ -68,6 +68,23 @@ namespace BioscoopCasus.API.Migrations
                     b.ToTable("Movies");
                 });
 
+            modelBuilder.Entity("BioscoopCasus.API.Entities.PinCard", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("PinCode")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PinCards");
+                });
+
             modelBuilder.Entity("BioscoopCasus.API.Entities.Reservation", b =>
                 {
                     b.Property<int>("Id")
