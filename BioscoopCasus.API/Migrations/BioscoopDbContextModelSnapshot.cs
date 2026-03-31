@@ -34,16 +34,24 @@ namespace BioscoopCasus.API.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime?>("ChangedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("Subject")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Id")
+                    b.HasIndex("Name")
                         .IsUnique();
 
                     b.ToTable("EmailTemplates", (string)null);
@@ -84,7 +92,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Movies", (string)null);
+                    b.ToTable("Movies");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.MovieTranslation", b =>
@@ -116,7 +124,38 @@ namespace BioscoopCasus.API.Migrations
                     b.HasIndex("MovieId", "LanguageCode")
                         .IsUnique();
 
-                    b.ToTable("MovieTranslations", (string)null);
+                    b.ToTable("MovieTranslations");
+                });
+
+            modelBuilder.Entity("BioscoopCasus.API.Entities.NewsletterSubscriber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("ConfirmationSent")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("LatestReceivedEmail")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("NewsletterSubscribers", (string)null);
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.PinCard", b =>
@@ -133,7 +172,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PinCards", (string)null);
+                    b.ToTable("PinCards");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.PopcornOrder", b =>
@@ -165,7 +204,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasIndex("ReservationId");
 
-                    b.ToTable("PopcornOrders", (string)null);
+                    b.ToTable("PopcornOrders");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.Reservation", b =>
@@ -179,11 +218,14 @@ namespace BioscoopCasus.API.Migrations
                     b.Property<int>("ShowtimeId")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(65,30)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ShowtimeId");
 
-                    b.ToTable("Reservations", (string)null);
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.Room", b =>
@@ -212,7 +254,7 @@ namespace BioscoopCasus.API.Migrations
                     b.HasIndex("Number")
                         .IsUnique();
 
-                    b.ToTable("Rooms", (string)null);
+                    b.ToTable("Rooms");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.Row", b =>
@@ -236,7 +278,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Rows", (string)null);
+                    b.ToTable("Rows");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.Seat", b =>
@@ -262,7 +304,7 @@ namespace BioscoopCasus.API.Migrations
                     b.HasIndex("RoomId", "Row", "SeatNumber")
                         .IsUnique();
 
-                    b.ToTable("Seats", (string)null);
+                    b.ToTable("Seats");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.Showtime", b =>
@@ -288,7 +330,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Showtimes", (string)null);
+                    b.ToTable("Showtimes");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.ShowtimeSeat", b =>
@@ -308,7 +350,7 @@ namespace BioscoopCasus.API.Migrations
 
                     b.HasIndex("SeatId");
 
-                    b.ToTable("ShowtimeSeats", (string)null);
+                    b.ToTable("ShowtimeSeats");
                 });
 
             modelBuilder.Entity("BioscoopCasus.API.Entities.MovieTranslation", b =>
